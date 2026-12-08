@@ -250,7 +250,8 @@ function get(url) {return new Promise((resolve, reject) => http.get(url, res => 
       await check(`old PDF /assets/${old} -> 200 and links to ${fresh}`, async () => {
         const r = await get('http://127.0.0.1:8128/assets/' + old);
         assert.equal(r.status, 200); assert.match(r.type, /pdf/);
-        assert.ok(r.body.includes('https://kaisteelkitchen.com/assets/' + fresh), 'replacement URI not embedded');
+        const target = /WARRANTY|Warranty/.test(old) ? 'https://kaisteelkitchen.com/resources.html#limited-warranty-documents' : 'https://kaisteelkitchen.com/assets/' + fresh;
+        assert.ok(r.body.includes(target), 'current document destination not embedded');
       });
     }
     for (const fresh of [...new Set(Object.values(mapping)), 'KAISTEEL-Sample-Credit-Policy-2026-11.pdf']) {

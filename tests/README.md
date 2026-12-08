@@ -49,3 +49,6 @@ Requires Python 3, pypdf and pdftotext. Checks policy boundaries, all local link
 
 ## 12 November WEB-P1 implementation update
 The homepage legacy form is now retired in favor of the two product-selection enquiry forms. `python3 tests/p1-static.py` validates the current P1 field schema and logo master-path fidelity; policy-regression.py now checks the authorized new enquiry routes instead of freezing the old homepage form markup. On 13 November 2026, `tests/inquiry-funnel.cjs`, `tests/inquiry-resilience.cjs`, and `tests/global-navigation.cjs` were migrated to the P1 product-selection forms and updated video layout, and all static and browser checks passed with mocked external services. Tests must mock all external services; verify success/failure, double-click, no-JS, keyboard, mobile and fallback flows before release.
+
+
+December 2026 trust-copy checks: `node tests/trust-release.cjs` verifies visible FAQ/schema parity, no-JavaScript contact visibility, real-photo labels, dealer CTA count and the 2026 sample-credit window at the HKT cutoff. External requests are mocked. Policy regression uses the approved November 28 upstream baseline; browser PDF checks follow warranty notice links to the current resource section.
