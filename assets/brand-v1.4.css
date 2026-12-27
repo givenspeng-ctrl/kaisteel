@@ -22,3 +22,28 @@ nav{background:#24292B}.nav-action.wa{white-space:normal;max-width:220px;text-al
 @media(max-width:620px){.brand img{width:224px;min-width:224px;height:auto;max-height:none}.nav-actions{display:none}.navlinks{flex-wrap:wrap}nav{gap:12px}.nav .brand{max-width:224px}}
 /* Desktop: keep each nav label on one line beside the 224 px NoTagline lockup. */
 @media(min-width:1181px){nav .navlinks{gap:14px}nav .navlinks a{white-space:nowrap}}
+
+/* Mobile buyer navigation: keep existing links discoverable at touch sizes. */
+@media(max-width:1000px){
+  #primary-navigation.open{flex-wrap:nowrap;align-items:stretch;gap:0;padding:10px 24px max(20px,env(safe-area-inset-bottom));max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 24px #0003}
+  #primary-navigation a{display:flex;align-items:center;min-height:44px;padding:10px 0;font-size:14px}
+  #primary-navigation .nav-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:12px 0 0}
+  #primary-navigation .nav-actions a{display:flex;justify-content:center;width:100%;max-width:none;padding:10px 14px;border:1px solid var(--gold);text-align:center}
+  #primary-navigation .nav-actions .wa{border-color:#25D366}
+  nav .hamburger{min-width:44px;min-height:44px}
+  nav.nav{height:auto;min-height:70px;flex-wrap:wrap;gap:0 14px;padding-block:4px}
+  nav.nav .navlinks{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;position:static}
+  nav.nav .navlinks a{display:inline-flex;align-items:center;min-height:44px;white-space:normal}
+}
+@media(max-width:620px){
+  nav.nav .navlinks{flex-basis:100%;gap:0 14px}
+}
+@media(max-width:900px){
+  .doc-grid.lean-doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .doc-grid.lean-doc-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Reserve the master logo proportions before the SVG arrives (no asset change). */
+.brand img[src$="KAISTEEL_Horizontal_White_NoTagline.svg"]{aspect-ratio:1140.060830379747 / 332}
