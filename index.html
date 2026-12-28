@@ -333,12 +333,12 @@
 <body>
   <nav><div class="wrap">
     <a class="brand" href="#top"><img src="assets/KAISTEEL_Horizontal_White_NoTagline.svg" alt="KAISTEEL" width="172" height="52"></a>
-    <div class="navlinks"><a href="#experience">Experience</a><a href="#models">Models</a><a href="#business">Trade Partners</a><a href="#manufacturing">Manufacturing</a><a href="#documents">Trade Docs</a><a href="resources.html">Buyer Resources</a><a href="#about">About</a></div>
+    <div class="navlinks" id="primary-navigation"><a href="#experience">Experience</a><a href="#models">Models</a><a href="#business">Trade Partners</a><a href="#manufacturing">Manufacturing</a><a href="#documents">Trade Docs</a><a href="resources.html">Buyer Resources</a><a href="#about">About</a></div>
     <div class="nav-actions">
       <a class="nav-action" href="#contact">Dealer Information</a>
       <a class="nav-action wa" href="https://wa.me/447926867177?text=Hi%2C%20I%27m%20interested%20in%20becoming%20a%20KAISTEEL%20dealer.%20Could%20you%20send%20me%20your%20dealer%20information%3F" target="_blank" rel="noopener">Request Dealer Information on WhatsApp</a>
     </div>
-    <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="const menu=document.querySelector('.navlinks');const open=menu.classList.toggle('open');this.setAttribute('aria-expanded',open);this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');">☰</button>
+    <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
   </div></nav>
 
   <header class="hero" id="top"><div class="hero-copy">
@@ -704,5 +704,6 @@
       a.addEventListener('click',()=>gaEvent('compliance_dossier_view',{link_text:(a.textContent||'').trim().slice(0,100)}));
     });
   </script>
-<script src="assets/sample-credit-window.js" defer></script></body>
+<script src="assets/sample-credit-window.js" defer></script>
+<script src="assets/mobile-nav.js" defer></script></body>
 </html>
