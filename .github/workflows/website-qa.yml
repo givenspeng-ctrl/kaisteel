@@ -15,8 +15,6 @@ jobs:
   release-qa:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      QA_ARTIFACTS: ${{ runner.temp }}/kaisteel-qa-screenshots
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +22,7 @@ jobs:
           persist-credentials: false
       - name: Set up test dependencies
         run: |
+          echo "QA_ARTIFACTS=$RUNNER_TEMP/kaisteel-qa-screenshots" >> "$GITHUB_ENV"
           npm install --prefix "$RUNNER_TEMP/kaisteel-test-deps" playwright@1.56.1
           echo "NODE_PATH=$RUNNER_TEMP/kaisteel-test-deps/node_modules" >> "$GITHUB_ENV"
           echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
@@ -56,5 +55,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: website-qa-screenshots
-          path: ${{ env.QA_ARTIFACTS }}
+          path: ${{ runner.temp }}/kaisteel-qa-screenshots
           retention-days: 7
