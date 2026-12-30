@@ -44,9 +44,6 @@ jobs:
       - name: Navigation and visual snapshots
         if: success() || failure()
         run: node tests/global-navigation.cjs
-      - name: Mobile buyer experience
-        if: success() || failure()
-        run: node tests/mobile-ux.cjs
       - name: Trust and credit cutoff
         if: success() || failure()
         run: node tests/trust-release.cjs
@@ -56,4 +53,28 @@ jobs:
         with:
           name: website-qa-screenshots
           path: ${{ runner.temp }}/kaisteel-qa-screenshots
+          retention-days: 7
+
+  mobile-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up mobile test dependencies
+        run: |
+          echo "QA_ARTIFACTS=$RUNNER_TEMP/kaisteel-mobile-screenshots" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/kaisteel-test-deps" playwright@1.56.1
+          echo "NODE_PATH=$RUNNER_TEMP/kaisteel-test-deps/node_modules" >> "$GITHUB_ENV"
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          test -x "$(command -v google-chrome)"
+      - name: Mobile buyer experience
+        run: node tests/mobile-ux.cjs
+      - name: Store mobile screenshots for manual release review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-mobile-screenshots
+          path: ${{ runner.temp }}/kaisteel-mobile-screenshots
           retention-days: 7

@@ -8,9 +8,11 @@ const base = 'https://kaisteelkitchen.com';
 const root = path.resolve(__dirname, '..');
 const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.woff2':'font/woff2'};
 const dims = [320,375,390,430,1440];
+const artifacts = process.env.QA_ARTIFACTS || '/tmp/kaisteel-mobile-screenshots';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/google-chrome'});
  try {
+  await fs.mkdir(artifacts,{recursive:true});
   for (const width of dims) {
    const ctx=await browser.newContext({viewport:{width,height:width===1440?900:844},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
    let posts=0, mode=500;
@@ -25,6 +27,7 @@ const dims = [320,375,390,430,1440];
    const dismiss=async()=>{const b=page.locator('[data-consent="denied"]');if(await b.isVisible())await b.click();};
    const overflow=async()=>{const report=await page.evaluate(w=>({scrollWidth:document.documentElement.scrollWidth,url:location.pathname,overflowing:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0 && r.right>w+0.5 && !e.closest('.compare-table,.econ-table,.mat-table')}).slice(0,30).map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',right:Math.round(e.getBoundingClientRect().right)}))}),width);assert.equal(report.scrollWidth,width,JSON.stringify(report));};
    await page.goto(base);await dismiss();await overflow();
+   await page.screenshot({path:path.join(artifacts,`home-${width}.png`)});
    if(width<500){
     const b=page.locator('.hamburger');const m=page.locator('#primary-navigation');
     await b.focus();await page.keyboard.press('Enter');assert.equal(await b.getAttribute('aria-expanded'),'true');
@@ -33,7 +36,19 @@ const dims = [320,375,390,430,1440];
     assert.ok(links.every(r=>r.h>=44&&r.right<=width));
     await page.keyboard.press('Escape');assert.equal(await b.getAttribute('aria-expanded'),'false');assert.ok(await b.evaluate(e=>document.activeElement===e));
     await b.tap();await m.locator('a[href="#models"]').tap();await page.waitForURL(base+'/#models');assert.equal(await b.getAttribute('aria-expanded'),'false');
-    await b.tap();await page.touchscreen.tap(width/2,800);assert.equal(await b.getAttribute('aria-expanded'),'false');
+    await b.tap();
+    assert.equal(await b.getAttribute('aria-expanded'),'true');
+    await page.screenshot({path:path.join(artifacts,`menu-${width}.png`)});
+    const outside = await page.evaluate(() => {
+      const nav = document.querySelector('nav');
+      const menu = document.querySelector('#primary-navigation').getBoundingClientRect();
+      const y = Math.min(innerHeight - 24, Math.ceil(menu.bottom) + 24);
+      const x = Math.floor(innerWidth / 2);
+      return {x,y,isOutside:!nav.contains(document.elementFromPoint(x,y))};
+    });
+    assert.ok(outside.isOutside,'Test tap must land outside navigation: '+JSON.stringify(outside));
+    await page.touchscreen.tap(outside.x,outside.y);
+    await page.waitForFunction(()=>document.querySelector('.hamburger').getAttribute('aria-expanded')==='false',null,{timeout:3000});
     const columns=await page.locator('.lean-doc-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' '));
     assert.equal(columns.length,1);assert.ok(parseInt(columns[0],10)>=width-32);
     await page.setViewportSize({width,height:360});await b.tap();
