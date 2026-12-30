@@ -1,0 +1,59 @@
+name: Website release QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'assets/**'
+      - 'tests/**'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - '.github/workflows/website-qa.yml'
+permissions:
+  contents: read
+jobs:
+  release-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      QA_ARTIFACTS: ${{ runner.temp }}/kaisteel-qa-screenshots
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kaisteel-test-deps" playwright@1.56.1
+          echo "NODE_PATH=$RUNNER_TEMP/kaisteel-test-deps/node_modules" >> "$GITHUB_ENV"
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          test -x "$(command -v google-chrome)"
+          python3 -m venv "$RUNNER_TEMP/qa-python"
+          "$RUNNER_TEMP/qa-python/bin/pip" install pypdf==6.1.1
+          echo "$RUNNER_TEMP/qa-python/bin" >> "$GITHUB_PATH"
+      - name: Static and policy checks
+        run: |
+          python tests/p1-static.py
+          python tests/model-pages-static.py
+          python tests/policy-regression.py
+      - name: Inquiry funnel (mocked external requests)
+        run: node tests/inquiry-funnel.cjs
+      - name: Inquiry resilience (mocked external requests)
+        if: success() || failure()
+        run: node tests/inquiry-resilience.cjs
+      - name: Navigation and visual snapshots
+        if: success() || failure()
+        run: node tests/global-navigation.cjs
+      - name: Mobile buyer experience
+        if: success() || failure()
+        run: node tests/mobile-ux.cjs
+      - name: Trust and credit cutoff
+        if: success() || failure()
+        run: node tests/trust-release.cjs
+      - name: Store screenshots for manual release review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-qa-screenshots
+          path: ${{ env.QA_ARTIFACTS }}
+          retention-days: 7
