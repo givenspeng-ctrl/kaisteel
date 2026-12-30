@@ -1,0 +1,19 @@
+/* Scoped product and evidence pages; existing shared brand assets remain unchanged. */
+.model-page .hero{padding:46px 0 42px}
+.model-page .hero h1{font-size:clamp(36px,5vw,60px);overflow-wrap:anywhere}
+.model-page .model-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.model-page .model-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid #C8C0B2;border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+.model-page .model-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.model-page .model-gallery{display:grid;gap:16px;min-width:0}
+.model-page .model-gallery.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.model-page .model-intro .model-gallery.two{grid-template-columns:1fr}
+.model-page .model-photo{margin:0 0 16px;min-width:0}
+.model-page .model-photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#f6f5f2;border-radius:12px}
+.model-page .model-photo figcaption,.model-page .model-caption{font-size:14px;line-height:1.5;color:#596267;margin:8px 0}
+.model-page .model-spec{display:table;table-layout:fixed;overflow-wrap:anywhere}
+.model-page .model-spec th{width:38%}
+.model-page .model-spec td,.model-page .model-spec th{padding:11px}
+.model-page .card,.model-page .model-intro>div{min-width:0;overflow-wrap:anywhere}
+.model-page footer a{color:#dbe4ed}
+.model-page .model-actions a:focus-visible,.model-page a:focus-visible{outline:3px solid #b99047;outline-offset:3px}
+@media(max-width:720px){.model-page .model-intro,.model-page .model-gallery.two{grid-template-columns:1fr}.model-page .hero{padding:32px 0}.model-page .model-actions{gap:10px}.model-page .model-actions>a{width:100%;min-height:44px}.model-page section{padding:22px 0}.model-page .model-spec th{width:37%}.model-page .model-spec td,.model-page .model-spec th{padding:8px}}

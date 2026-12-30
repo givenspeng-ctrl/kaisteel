@@ -38,9 +38,13 @@
       });
     }
   });
-  document.addEventListener('pointerdown', (event) => {
+  function dismissOutside(event) {
     if (menu.classList.contains('open') && !nav.contains(event.target)) setOpen(false);
-  });
+  }
+  // Capture touch before click synthesis; also support mouse, stylus and assistive clicks.
+  document.addEventListener('pointerdown', dismissOutside, true);
+  document.addEventListener('touchstart', dismissOutside, {capture: true, passive: true});
+  document.addEventListener('click', dismissOutside, true);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.classList.contains('open')) setOpen(false, true);
   });

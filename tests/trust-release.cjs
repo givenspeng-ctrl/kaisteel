@@ -16,27 +16,27 @@ async function isolate(context) {
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/google-chrome'});
   try {
-    for (const [time,closed] of [['2026-12-31T15:59:59Z',false],['2026-12-31T16:00:00Z',true],['2027-01-15T00:00:00Z',true]]) {
+    for (const [time,state] of [['2026-12-31T15:59:59Z','upcoming'],['2026-12-31T16:00:00Z','open'],['2027-01-15T00:00:00Z','open'],['2027-12-31T15:59:59Z','open'],['2027-12-31T16:00:00Z','closed']]) {
       const context=await browser.newContext();await isolate(context);
       await context.addInitScript(t=>{Date.now=()=>Date.parse(t);},time);
       const page=await context.newPage();await page.goto(base+'/');
-      assert.equal(await page.locator('[data-sample-credit-promo]').getAttribute('data-window-state'),closed?'closed':null);
+      assert.equal(await page.locator('[data-sample-credit-promo]').getAttribute('data-window-state'),state);
       assert.equal(await page.locator('#faq details').count(),5);
       const structured=await page.locator('script[type="application/ld+json"]').allTextContents();
       const faq=structured.map(JSON.parse).find(x=>x['@type']==='FAQPage');
       const visible=await page.locator('#faq details').evaluateAll(items=>items.map(item=>({q:item.querySelector('summary').textContent.trim(),a:item.querySelector('.faq-answer').textContent.replace(/\s+/g,' ').replace(/\s+([.,;:!?])/g,'$1').trim()})));
       assert.deepEqual(faq.mainEntity.map(x=>({q:x.name,a:x.acceptedAnswer.text})),visible);
       for(const route of ['/resources.html','/outdoor-kitchen-sample-credit.html','/pro-vs-max-outdoor-kitchen.html']) {
-        await page.goto(base+route);assert.equal(await page.locator('[data-sample-credit-status]').getAttribute('data-window-state'),closed?'closed':null,route);
+        await page.goto(base+route);assert.equal(await page.locator('[data-sample-credit-status]').getAttribute('data-window-state'),state,route);
       }
-      await context.close();console.log('PASS sample window',time,closed?'closed':'open','; visible FAQ matches schema');
+      await context.close();console.log('PASS sample window',time,state,'; visible FAQ matches schema');
     }
     const context=await browser.newContext({javaScriptEnabled:false});await isolate(context);
     const page=await context.newPage();await page.goto(base+'/');
     assert.ok(await page.getByRole('link',{name:'sales@kaisteelkitchen.com',exact:true}).first().isVisible());
     assert.equal(await page.locator('#difference figcaption').allTextContents().then(xs=>xs.every(x=>x.includes('Product photograph'))),true);
     assert.equal(await page.locator('a[href^="https://wa.me/"]').count(),2);
-    assert.ok(await page.locator('[data-sample-credit-promo]').innerText().then(s=>s.includes('31 December 2026')||s.includes('31 December')||s.includes('31–December')||s.includes('31 December')));
+    assert.ok(await page.locator('[data-sample-credit-promo]').innerText().then(s=>s.includes('31 December 2027') && s.includes('eight additional units')));
     await context.close();console.log('PASS no-JS email and photograph labels; two dealer WhatsApp entrances');
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

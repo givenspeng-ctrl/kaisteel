@@ -36,8 +36,10 @@ for p,d in documents.items():
         assert target.is_file(),(p.name,'missing linked file',href)
         if u.fragment and target in documents:assert unquote(u.fragment) in documents[target].ids,(p.name,'missing anchor',href)
 sample=(ROOT/'outdoor-kitchen-sample-credit.html').read_text()
-for expected in ['registered business entities','first contract and first payment','1 September through 31 December 2026','one customer (one paying entity)','Multi-customer consolidation','pre-shipment balance without waiting','carrier’s POD','The next day is Day 1','23:59 local time','Day 180','no negative balance, refund, cash value or carry-over','packaging and packing upgrades','separately charged services','11 November 2026, 00:00 HKT (UTC+8)','formal quotation or PI must record participation']:
+for expected in ['Registered business entities','first contract and first payment','1 January to 31 December 2027','first four additional eligible units earns 10%','units 5–8 earns 15%','capped at 100%','same registered and paying entity','carrier proof of delivery (POD) or mutually agreed written evidence','Day 1 is the day after actual delivery','23:59 local time','Day 180','before sample delivery may be registered in writing','only after the sample is fully paid and shipped','No negative balance or cash refund','within the qualifying window','It cannot be combined with the tiered route','packing and packing upgrades','separately charged services','1 January 2027, 00:00 HKT','formal quotation, pro forma invoice (PI) or contract']:
     assert expected in sample,expected
+for old in ['1 September–31 December 2026','1 September through 31 December 2026','subsequent-container route','2026 deposit window']:
+    assert old not in allcopy,old+' still promoted in public copy'
 p1=(ROOT/'pro-vs-max-outdoor-kitchen.html').read_text()
 for expected in ['CUSTOM','Model and supply scope are separate choices','System Shell','Appliance-Ready','Full Package','index.html#contact','DDP is not offered for Australia']:
     assert expected in p1,expected
@@ -153,11 +155,21 @@ for old,new in mapping.items():
         assert 'https://kaisteelkitchen.com/assets/'+new in urls,(old,'missing embedded replacement link')
         assert 'superseded' in text.lower(),(old,'not a superseded notice')
         assert (ROOT/'assets'/new).is_file()
-for name in [*{v for v in mapping.values() if v.endswith('.pdf')},'KAISTEEL-Limited-Warranty-2026-11.pdf','KAISTEEL-Sample-Credit-Policy-2026-11.pdf']:
+for name in [*{v for v in mapping.values() if v.endswith('.pdf')},'KAISTEEL-Limited-Warranty-2026-11.pdf']:
     text=pdf_text(ROOT/'assets'/name)
     assert 'DRAFT' not in text and 'REVIEW COPY' not in text,name
     assert '11 November 2026' in text and '00:00' in text,name+' commencement missing'
+current_program='KAISTEEL_2027_Dealer_Launch_Program_Customer_EN_V1.0.pdf'
+program=pdf_text(ROOT/'assets'/current_program)
+assert '1 January 2027, 00:00 HKT' in program and '2027 Dealer Launch Program' in program
+assert '10%' in program and '15%' in program and '100%' in program
+old_program=ROOT/'assets/KAISTEEL-Sample-Credit-Policy-2026-11.pdf'
+assert 'superseded' in pdf_text(old_program).lower()
+urls=[str(a.get_object().get('/A',{}).get('/URI','')) for page in PdfReader(old_program).pages for a in page.get('/Annots',[])]
+assert 'https://kaisteelkitchen.com/assets/'+current_program in urls
 procurement=pdf_text(ROOT/'assets/KAISTEEL-Procurement-Guide-2026-11.pdf')
+assert 'Version 1.3' in procurement and '2027 Dealer Launch Program' in procurement
+assert '1 September through 31 December 2026' not in procurement and 'subsequent-container credit' not in procurement
 assert 'Other sizes available as CUSTOM' in procurement
 assert 'CUSTOM 3500' in procurement
 assert 'promise of exact delivered dimensions' not in procurement
