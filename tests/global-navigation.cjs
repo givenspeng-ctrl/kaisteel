@@ -244,7 +244,8 @@ function get(url) {return new Promise((resolve, reject) => http.get(url, res => 
       'KAISTEEL-MANUFACTURING-CAPABILITY-EN.pdf': 'KAISTEEL-Manufacturing-Overview-2026-11.pdf',
       'KAISTEEL-LIMITED-WARRANTY-V1.4.pdf': 'KAISTEEL-Limited-Warranty-2026-11.pdf',
       'KAISTEEL-Warranty-V1.3-Brand-v1.4.pdf': 'KAISTEEL-Limited-Warranty-2026-11.pdf',
-      'KAISTEEL-Limited-Warranty-2026-10.pdf': 'KAISTEEL-Limited-Warranty-2026-11.pdf'};
+      'KAISTEEL-Limited-Warranty-2026-10.pdf': 'KAISTEEL-Limited-Warranty-2026-11.pdf',
+      'KAISTEEL-Sample-Credit-Policy-2026-11.pdf': 'KAISTEEL_2027_Dealer_Launch_Program_Customer_EN_V1.0.pdf'};
     for (let i = 0; i < 40; i++) {try {await get('http://127.0.0.1:8128/'); break;} catch {await new Promise(r => setTimeout(r, 50));}}
     for (const [old, fresh] of Object.entries(mapping)) {
       await check(`old PDF /assets/${old} -> 200 and links to ${fresh}`, async () => {
@@ -254,7 +255,7 @@ function get(url) {return new Promise((resolve, reject) => http.get(url, res => 
         assert.ok(r.body.includes(target), 'current document destination not embedded');
       });
     }
-    for (const fresh of [...new Set(Object.values(mapping)), 'KAISTEEL-Sample-Credit-Policy-2026-11.pdf', 'KAISTEEL_2027_Dealer_Launch_Program_Customer_EN_V1.0.pdf']) {
+    for (const fresh of [...new Set(Object.values(mapping))]) {
       await check(`new PDF /assets/${fresh} -> 200`, async () => {const r = await get('http://127.0.0.1:8128/assets/' + fresh); assert.equal(r.status, 200); assert.match(r.type, /pdf/); assert.ok(r.body.length > 10000);});
     }
     console.log('Screenshots for mandatory visual review:', artifacts);

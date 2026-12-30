@@ -323,6 +323,14 @@
       .craft-facts,.craft-gallery,.craft-squares{grid-template-columns:1fr}
       .craft-squares{grid-column:auto}
     }
+    /* Keep the narrowest supported 320px viewport within its content box, including fallback fonts. */
+    @media(max-width:380px){
+      .sample,.oem-panel,.dossier-cta,.hero{grid-template-columns:minmax(0,1fr)}
+      .sample-credit{white-space:normal;overflow-wrap:anywhere;font-size:28px}
+      .sample>* ,.oem-panel>* ,.dossier-cta>* ,.hero>*{min-width:0;max-width:100%}
+      .dossier-cta .arrow{white-space:normal;overflow-wrap:anywhere}
+      .section-title{overflow-wrap:anywhere}
+    }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "KAISTEEL", "legalName": "KAISTEEL LIMITED", "url": "https://kaisteelkitchen.com/", "sameAs": ["https://www.linkedin.com/company/kaisteel-limited"], "email": "sales@kaisteelkitchen.com", "foundingLocation": "Hong Kong", "identifier": "78595271", "address": {"@type": "PostalAddress", "streetAddress": "Room 602, 6/F, Kai Yue Commercial Building, No. 2C, Argyle Street", "addressLocality": "Kowloon", "addressRegion": "Hong Kong", "addressCountry": "HK"}, "foundingDate": "2025-08-08"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "KAISTEEL PRO", "description": "KAISTEEL PRO has a fixed standard width of 2300 mm. Other sizes available as CUSTOM, for example CUSTOM 3500, quoted per project. Exterior may be aluminium 2.0 mm or stainless steel; worktops may be SUS304 6/8/10 mm or quartz / sintered stone. Materials, equipment and supply scope are confirmed for the approved order.", "image": "https://kaisteelkitchen.com/assets/pro-courtyard-v2.jpg", "brand": {"@type": "Brand", "name": "KAISTEEL"}, "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "description": "Price on request; quoted per approved configuration."}, "availability": "https://schema.org/MadeToOrder", "businessFunction": "https://schema.org/Sell"}, "width": {"@type": "QuantitativeValue", "value": 2300, "unitCode": "MMT"}}</script>

@@ -23,7 +23,7 @@ const dims = [320,375,390,430,1440];
    });
    const page=await ctx.newPage();
    const dismiss=async()=>{const b=page.locator('[data-consent="denied"]');if(await b.isVisible())await b.click();};
-   const overflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+   const overflow=async()=>{const report=await page.evaluate(w=>({scrollWidth:document.documentElement.scrollWidth,url:location.pathname,overflowing:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0 && r.right>w+0.5 && !e.closest('.compare-table,.econ-table,.mat-table')}).slice(0,30).map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',right:Math.round(e.getBoundingClientRect().right)}))}),width);assert.equal(report.scrollWidth,width,JSON.stringify(report));};
    await page.goto(base);await dismiss();await overflow();
    if(width<500){
     const b=page.locator('.hamburger');const m=page.locator('#primary-navigation');
