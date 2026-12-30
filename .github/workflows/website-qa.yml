@@ -35,6 +35,7 @@ jobs:
         run: |
           python tests/p1-static.py
           python tests/model-pages-static.py
+          node tests/sample-window-static.cjs
           python tests/policy-regression.py
       - name: Inquiry funnel (mocked external requests)
         run: node tests/inquiry-funnel.cjs
