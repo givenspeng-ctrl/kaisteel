@@ -36,5 +36,5 @@
 
 /* The resource navigation is always available; it does not use the homepage hamburger. */
 .partner-page nav .navlinks{display:flex;flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:800px){.partner-page .nav{height:auto;min-height:70px;padding:10px 0}.partner-page nav .brand img{width:150px;min-width:0;max-width:100%;height:auto}.partner-page nav .navlinks{gap:4px 12px}}
+@media(max-width:800px){.partner-page .nav{height:auto;min-height:70px;padding:10px 0}.partner-page nav .brand img{width:224px;min-width:0;max-width:100%;height:auto}.partner-page nav .navlinks{gap:4px 12px}}
 @media(max-width:500px){.partner-page .nav{align-items:flex-start;flex-direction:column;gap:6px}.partner-page nav .navlinks{justify-content:flex-start}.partner-page .brand{max-width:none}}

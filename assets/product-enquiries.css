@@ -9,3 +9,6 @@
   .product-enquiry [type=submit]{width:100%}
   .hero a.btn{margin-bottom:8px}
 }
+
+/* Respect mode-specific hidden fields even when label layout uses flex. */
+.product-enquiry [hidden]{display:none!important}

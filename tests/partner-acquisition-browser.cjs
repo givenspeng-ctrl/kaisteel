@@ -35,6 +35,7 @@ const entries=[['outdoor-kitchen-dealer-program.html','dealer-program','dealer_p
     const rejectForm=page.getByRole('button',{name:'Reject analytics'});if(await rejectForm.isVisible())await rejectForm.click();
     const form=page.locator('#dealer-form');assert.ok(await form.isVisible());
     if(source==='retail-partnership'){assert.equal(await form.locator('[name=business_type]').inputValue(),'Online retailer / Direct delivery');assert.equal(await form.locator('[name=request_type]').inputValue(),'Request Retail Partner Information');}
+    for(const field of ['postal_code','model']){const control=form.locator('[name='+field+']');assert.equal(await control.isVisible(),source==='retail-partnership',field+' visibility');assert.equal(await control.isEnabled(),source==='retail-partnership',field+' enabled state');}
     await form.locator('[name=email]').fill('test@example.invalid');
     const button=form.locator('[type=submit]');const before=posted.length;
     await button.click();assert.equal(posted.length,before,'Consent required');
