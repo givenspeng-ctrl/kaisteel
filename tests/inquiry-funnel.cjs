@@ -63,6 +63,7 @@ function fields(body) {
         await page.waitForURL(base + product + '#dealer-pack');
         const form = page.locator('#dealer-form');
         await form.locator('[name="email"]').fill('first-touch@example.invalid');
+        await form.locator('[name="country"]').fill('United Kingdom');
         await form.locator('[name="consent"]').check();
         await form.locator('[type="submit"]').click();
         await page.waitForFunction(() => /received by the form service/.test(document.querySelector('#dealer-form .status').textContent));
@@ -204,6 +205,7 @@ function fields(body) {
         assert.equal(await events('generate_lead'), 1);
       });
       await form.locator('[name="email"]').fill('other@example.invalid');
+      await form.locator('[name="country"]').fill('United Kingdom');
       await form.locator('[name="consent"]').check();
       held = null;
       await submit.click();
