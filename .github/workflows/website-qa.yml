@@ -34,8 +34,11 @@ jobs:
         run: |
           python tests/p1-static.py
           python tests/model-pages-static.py
+          python tests/a02-supply-static.py
           node tests/sample-window-static.cjs
           python tests/policy-regression.py
+      - name: A02 supply configuration UI (isolated)
+        run: node tests/a02-supply-browser.cjs
       - name: Inquiry funnel (mocked external requests)
         run: node tests/inquiry-funnel.cjs
       - name: Inquiry resilience (mocked external requests)
