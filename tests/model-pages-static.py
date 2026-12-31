@@ -28,7 +28,9 @@ for f,width in files.items():
  schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)[1])
  assert schema['url']==url
  if width:
-  assert schema['width']['value']==width
+  assert schema['width']['value']==width and schema['depth']['value']==880
+ if f.startswith('pro-2300'):
+  assert 'All non-standard depths' in s and 'CUSTOM 2300 projects' in s
  if f.startswith('max'):
   assert schema['depth']['value']==880 and 'CUSTOM 2900, not a standard MAX option' in s
  if f.startswith('custom'):

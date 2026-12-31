@@ -41,7 +41,7 @@ for expected in ['Registered business entities','first contract and first paymen
 for old in ['1 September–31 December 2026','1 September through 31 December 2026','subsequent-container route','2026 deposit window']:
     assert old not in allcopy,old+' still promoted in public copy'
 p1=(ROOT/'pro-vs-max-outdoor-kitchen.html').read_text()
-for expected in ['CUSTOM','Model and supply scope are separate choices','System Shell','Appliance-Ready','Full Package','index.html#contact','DDP is not offered for Australia']:
+for expected in ['CUSTOM','Model and supply scope are separate choices','System Shell is a non-standard CUSTOM option subject to written approval.','Appliance-Ready','Full Package','index.html#contact','DDP is not offered for Australia']:
     assert expected in p1,expected
 # Latest user naming decision, 10 November 2026, supersedes flexible-size series language.
 for name in ['index.html','pro-vs-max-outdoor-kitchen.html','llms.txt']:
@@ -58,14 +58,18 @@ for model,width in [('KAISTEEL PRO',2300),('KAISTEEL MAX',2900)]:
     assert f'fixed standard width of {width} mm' in product['description'],model
 for expected in ['shipment date shown on the commercial invoice','15 years for material and workmanship defects','6–10 mm, no filler core','5 years for specified factory-applied','1 year for specified KAISTEEL-supplied','no overseas stock or warehouses','worldwide through one global enquiry']:
     assert expected in home,expected
-# Preview policy: standard MAX is 880 mm deep, while its 960 mm variant is a CUSTOM project.
+# A05: both standard models are 880 mm deep; all non-standard depths are CUSTOM.
 for name in ['index.html','pro-vs-max-outdoor-kitchen.html']:
     copy=(ROOT/name).read_text(encoding='utf-8')
     assert 'The only standard MAX depth is 880 mm.' in copy,name
+    assert 'CUSTOM 2300 projects' in copy,name
     assert '2900 × 960 × 2400 mm' not in copy,name
     assert 'CUSTOM 2900 for a project at 960 mm depth' in copy,name
 max_product=next(x for x in products if x.get('@type')=='Product' and x.get('name')=='KAISTEEL MAX')
 assert max_product['depth']=={'@type':'QuantitativeValue','value':880,'unitCode':'MMT'}
+pro_product=next(x for x in products if x.get('@type')=='Product' and x.get('name')=='KAISTEEL PRO')
+assert pro_product['depth']==max_product['depth']
+assert 'CUSTOM 2300' in (ROOT/'llms.txt').read_text()
 for name in ['index.html','outdoor-kitchen-rfq-checklist.html','llms.txt']:
     copy=(ROOT/name).read_text(encoding='utf-8')
     for expected in ['commercial invoice','aluminium or stainless-steel load-bearing frames','system outer shells (excluding internal cabinetry and cabinet doors) and flip-up lid structures','quartz and sintered-stone worktops','Existing signed warranties and mandatory rights remain unchanged']:
@@ -168,7 +172,7 @@ assert 'superseded' in pdf_text(old_program).lower()
 urls=[str(a.get_object().get('/A',{}).get('/URI','')) for page in PdfReader(old_program).pages for a in page.get('/Annots',[])]
 assert 'https://kaisteelkitchen.com/assets/'+current_program in urls
 procurement=pdf_text(ROOT/'assets/KAISTEEL-Procurement-Guide-2026-11.pdf')
-assert 'Version 1.3' in procurement and '2027 Dealer Launch Program' in procurement
+assert 'Version 1.4' in procurement and '2027 Dealer Launch Program' in procurement
 assert '1 September through 31 December 2026' not in procurement and 'subsequent-container credit' not in procurement
 assert 'Other sizes available as CUSTOM' in procurement
 assert 'CUSTOM 3500' in procurement
