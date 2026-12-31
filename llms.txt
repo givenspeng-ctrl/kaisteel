@@ -16,7 +16,7 @@
 - Materials, dimensions, quantities, packing and lead times follow approved BOM, drawings and PI. Appliance certificates do not certify the whole system. Qualified local professionals handle site assembly and utility connections.
 
 ## Commercial and delivery
-- EXW (Incoterms 2020), named place in the quotation. Other terms including FOB/CIF/DDP require feasible logistics and KAISTEEL written approval per order. DDP is not offered for Australia. Freight, insurance, customs, duties, taxes, importer responsibilities and final-mile delivery are allocated in the approved quotation/PI/contract. Unloading, installation, utility connections and site work are not automatically included.
+- EXW (Incoterms 2020), named place in the quotation. Other terms including FOB/CIF/DDP require feasible logistics and KAISTEEL written approval per order. For Australia, DDP may be quoted on a case-by-case basis for a named destination address, subject to written confirmation. Please provide the destination address or postal code. EXW remains the default. Freight, insurance, customs, duties, taxes, importer responsibilities and final-mile delivery are allocated in the approved quotation/PI/contract. Unloading, installation, utility connections and site work are not automatically included.
 - Payment amounts, proportions and milestones are order-specific in the KAISTEEL-approved quotation/PI/contract. Deposit must actually be received before scheduling; final configuration approval precedes production. Deduct eligible sample credit from the pre-shipment balance; pay the remaining balance in full before shipment. Written quotation and applicable terms govern validity.
 - Container quantity requires confirmed configuration, measured packing data and the approved packing plan; no guaranteed loading quantity or 30-day delivery.
 
@@ -35,6 +35,13 @@
 
 ## Policy commencement
 - This policy update takes effect on 11 November 2026, 00:00 HKT (UTC+8). Existing orders remain governed by their agreed documents and applicable statutory rights.
+
+## B2B partner pathways
+- Outdoor Kitchen Dealer Program: https://kaisteelkitchen.com/outdoor-kitchen-dealer-program.html
+- Retail Partnership / Made-to-Order Direct Delivery: https://kaisteelkitchen.com/outdoor-kitchen-retail-partnership.html
+- Single-unit direct delivery is subject to destination feasibility and written order confirmation. Estimated 10–12 weeks after receipt of the agreed deposit and written Technical Freeze, subject to final configuration, logistics and written quotation. EXW is the default. For Australia, DDP may be quoted on a case-by-case basis for a named destination address, subject to written confirmation. Please provide the destination address or postal code. EXW remains the default.
+
+- Retailer is the contracting and invoiced buyer; production follows deposit and written Technical Freeze; balance in full before shipment. End-customer quotation validity must not exceed KAISTEEL’s. DDP requires a named destination, confirmed IOR, clearance, duties, taxes and written delivery scope. Non-DDP import responsibility rests with the retailer or nominated party under the agreed terms. Default kerbside delivery; receiver provides unloading equipment unless tail-lift is written in. Residential restrictions, remote locations, waiting and redelivery may incur charges. Record visible damage on delivery and send order number and evidence to sales@kaisteelkitchen.com. Approved covered claims prioritise free replacement parts; buyer bears applicable freight, taxes, clearance and installation unless agreed terms, warranty or mandatory law provide otherwise. Retailer handles end-customer returns subject to applicable rights.
 
 ## Buyer resources
 - Website and enquiry: https://kaisteelkitchen.com/#contact

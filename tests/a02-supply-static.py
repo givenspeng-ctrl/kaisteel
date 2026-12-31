@@ -53,7 +53,7 @@ assert EXCEPTION in supply
 for fn in ['outdoor-kitchen-rfq-checklist.html','llms.txt']:
     assert EXCEPTION in read(fn),fn
 for fn in ['resources.html','index.html','pro-vs-max-outdoor-kitchen.html']:
-    assert 'Procurement Guide v1.4' in read(fn),fn
+    assert 'Procurement Guide v1.5' in read(fn),fn
 for p in list(ROOT.rglob('*.html'))+[ROOT/'llms.txt']:
     s=p.read_text()
     for old in ['three supply options','three supply paths','System Shell vs Appliance-Ready','System Shell, Appliance-Ready or Full Package','System Shell plus','<option>System Shell</option>','<h3>System Shell</h3>','<strong>System Shell</strong>','Appliances are not automatically included']:
@@ -75,7 +75,7 @@ for s in [proc,cut]:
     assert 'non-standard custom' in t.lower() and 'written approval' in t.lower()
     assert 'agreed factory integration' in t and ('Appliances excluded' in t or 'Appliances are excluded' in t)
     assert 'Appliances are not automatically included' not in t
-assert 'Version 1.4' in proc and '2027 Dealer Launch Program' in proc
+assert 'Version 1.5' in proc and '2027 Dealer Launch Program' in proc
 assert 'Two standard supply configurations' in cut
 # A05 procurement data and RFQ label: standard depths, with no change to posted model value.
 assert 'PRO 2300 × 880 mm' in proc and 'MAX 2900 × 880 mm' in proc

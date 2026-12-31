@@ -1,0 +1,40 @@
+.partner-page{--partner-paper:#f6f5f2;--partner-ink:#24292b}
+.partner-page .nav{border-bottom:1px solid #ffffff1a}
+.partner-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.95fr);align-items:center;gap:42px;padding:54px 0 58px}
+.partner-intro h1{font-size:clamp(36px,4.8vw,66px);line-height:1.055;letter-spacing:-.045em;margin:14px 0 20px;overflow-wrap:anywhere}
+.partner-intro p{color:#d6dde1;font-size:18px;line-height:1.65;margin-bottom:24px}
+.partner-intro .eyebrow{color:#c8c0b2}
+.partner-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.partner-secondary{color:#e0d9cd;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.partner-hero-media{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;min-width:0}
+.partner-hero-media figure{margin:0;min-width:0}
+.partner-hero-media img{display:block;width:100%;height:clamp(240px,35vw,470px);object-fit:contain;background:#24292b;border-radius:8px}
+.partner-hero-media figure:only-child img{object-fit:contain;object-position:center}
+.partner-hero-media figcaption{font-size:12px;line-height:1.45;color:#d6dde1;margin-top:9px}
+.partner-page main h2{font-size:clamp(25px,3.2vw,36px);line-height:1.2;letter-spacing:-.025em;margin:0 0 18px}
+.partner-page section{border-bottom:1px solid var(--line);padding:36px 0}
+.partner-page section p{max-width:76ch}
+.partner-benefits,.partner-models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.partner-benefits:has(>.card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.partner-page .card{padding:22px;border-radius:10px;min-width:0}
+.partner-page .card h3{font-size:18px;line-height:1.4;margin-bottom:8px}
+.partner-page .card p{margin-top:8px}
+.partner-size{font-weight:700;font-size:22px;color:#746b5a;line-height:1.2}
+.partner-page .small{font-size:13px;color:var(--muted)}
+.partner-steps{list-style:decimal;padding:0 0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}
+.partner-steps li{padding:8px 0 8px 5px}
+.partner-steps strong,.partner-steps span{display:block}
+.partner-steps span{color:var(--muted);font-size:15px}
+.partner-page section.partner-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;border:0;background:var(--navy);color:#fff;padding:28px;margin:30px 0 0;border-radius:12px}
+.partner-bottom p{color:#e1e5e6;margin:0}
+.partner-bottom .btn{flex-shrink:0}
+.partner-footer a{color:#dbe4ed}
+.partner-footer>div{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+.partner-footer img{height:auto}
+@media(max-width:800px){.partner-hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:35px 0}.partner-hero-media img{height:clamp(190px,62vw,400px)}.partner-hero-media figure:only-child img{height:clamp(260px,73vw,440px)}.partner-models,.partner-benefits,.partner-benefits:has(>.card:nth-child(2):last-child){grid-template-columns:1fr}.partner-steps{grid-template-columns:1fr;gap:8px}.partner-page section.partner-bottom{align-items:flex-start;flex-direction:column}.partner-page section{padding:26px 0}}
+@media(max-width:500px){.partner-page .nav,.partner-page .wrap{width:calc(100% - 32px)}.partner-page .navlinks{gap:0 12px}.partner-page .navlinks a{font-size:12px}.partner-intro h1{font-size:39px}.partner-intro p{font-size:16px}.partner-actions{align-items:flex-start;flex-direction:column;gap:5px}.partner-page .btn{width:100%}.partner-hero-media{gap:8px}.partner-hero-media figcaption{font-size:11px}.partner-page section.partner-bottom{padding:22px}}
+
+/* The resource navigation is always available; it does not use the homepage hamburger. */
+.partner-page nav .navlinks{display:flex;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:800px){.partner-page .nav{height:auto;min-height:70px;padding:10px 0}.partner-page nav .brand img{width:150px;min-width:0;max-width:100%;height:auto}.partner-page nav .navlinks{gap:4px 12px}}
+@media(max-width:500px){.partner-page .nav{align-items:flex-start;flex-direction:column;gap:6px}.partner-page nav .navlinks{justify-content:flex-start}.partner-page .brand{max-width:none}}
