@@ -66,7 +66,7 @@ const artifacts = process.env.QA_ARTIFACTS || '/tmp/kaisteel-mobile-screenshots'
    for(const [name,value] of Object.entries({company:'X'.repeat(254),name:'Test buyer',email:'invalid',country:'Testland',city:'Test city',quantity:'1',delivery_timing:'To be confirmed',project_notes:'中文长内容 '.repeat(500)}))await form.locator('[name="'+name+'"]').fill(value);
    await form.locator('[name=model]').selectOption('MAX (2900 mm)');await form.locator('[name=supply_scope]').selectOption('Appliance-Ready');
    await form.locator('[name=consent]').check();await submit.click();assert.equal(posts,0);
-   await form.locator('[name=email]').fill('buyer@example.invalid');await submit.click();await status.waitFor();await page.waitForFunction(()=>document.querySelector('#rfq-form .status').textContent.length>0);assert.equal(posts,1);await overflow();
+   await form.locator('[name=email]').fill('buyer@example.invalid');await form.locator('[name=country]').fill('United Kingdom');await submit.click();await status.waitFor();await page.waitForFunction(()=>document.querySelector('#rfq-form .status').textContent.length>0);assert.equal(posts,1);await overflow();
    assert.equal(await form.locator('[name=company]').inputValue(),'X'.repeat(254));mode=200;await submit.click();await page.waitForFunction(()=>document.querySelector('#rfq-form .status').textContent.includes('received'));assert.equal(posts,2);
    await ctx.close();console.log('PASS',width,'navigation, document grid, product selection, invalid input, mocked RFQ 500/retry 200, no overflow');
   }

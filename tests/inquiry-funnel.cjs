@@ -63,6 +63,7 @@ function fields(body) {
         await page.waitForURL(base + product + '#dealer-pack');
         const form = page.locator('#dealer-form');
         await form.locator('[name="email"]').fill('first-touch@example.invalid');
+        await form.locator('[name="country"]').fill('United Kingdom');
         await form.locator('[name="consent"]').check();
         await form.locator('[type="submit"]').click();
         await page.waitForFunction(() => /received by the form service/.test(document.querySelector('#dealer-form .status').textContent));
@@ -103,11 +104,12 @@ function fields(body) {
       await page.locator('[data-consent="granted"]').click();
       await form.locator('[name="company"]').fill('Private Company');
       await form.locator('[name="email"]').fill('secret@example.invalid');
+      await form.locator('[name="country"]').fill('United Kingdom');
       await check(T('consent granted -> form_start fires once'), async () => assert.equal(await events('form_start'), 1));
       await check(T('visible fields and required schema'), async () => {
         assert.equal(await form.locator('input:visible:not([type=checkbox]):not([type=hidden]), select:visible, textarea:visible').count(), target.visible);
         assert.equal(await form.locator('[name="company"]').getAttribute('required'), null);
-        assert.equal(await form.locator('input[required]:not([type=checkbox])').count(), 1, 'only email required');
+        assert.equal(await form.locator('input[required]:not([type=checkbox])').count(), 2, 'email and country required');
         assert.equal(await form.locator('[name="consent"]').getAttribute('required'), '');
         assert.equal(await form.locator('[name="request_type"]').inputValue(), target.requestType);
       });
@@ -123,6 +125,7 @@ function fields(body) {
       await submit.click();
       await check(T('invalid email does not submit'), async () => assert.equal(posts, 0));
       await form.locator('[name="email"]').fill('secret@example.invalid');
+      await form.locator('[name="country"]').fill('United Kingdom');
       await form.locator('[name="consent"]').uncheck();
       await submit.click();
       await check(T('missing consent does not submit'), async () => assert.equal(posts, 0));
@@ -202,6 +205,7 @@ function fields(body) {
         assert.equal(await events('generate_lead'), 1);
       });
       await form.locator('[name="email"]').fill('other@example.invalid');
+      await form.locator('[name="country"]').fill('United Kingdom');
       await form.locator('[name="consent"]').check();
       held = null;
       await submit.click();

@@ -41,7 +41,7 @@ for expected in ['Registered business entities','first contract and first paymen
 for old in ['1 September–31 December 2026','1 September through 31 December 2026','subsequent-container route','2026 deposit window']:
     assert old not in allcopy,old+' still promoted in public copy'
 p1=(ROOT/'pro-vs-max-outdoor-kitchen.html').read_text()
-for expected in ['CUSTOM','Model and supply scope are separate choices','System Shell is a non-standard CUSTOM option subject to written approval.','Appliance-Ready','Full Package','index.html#contact','DDP is not offered for Australia']:
+for expected in ['CUSTOM','Model and supply scope are separate choices','System Shell is a non-standard CUSTOM option subject to written approval.','Appliance-Ready','Full Package','index.html#contact','For Australia, DDP may be quoted on a case-by-case basis for a named destination address, subject to written confirmation.']:
     assert expected in p1,expected
 # Latest user naming decision, 10 November 2026, supersedes flexible-size series language.
 for name in ['index.html','pro-vs-max-outdoor-kitchen.html','llms.txt']:
@@ -51,11 +51,17 @@ for name in ['index.html','pro-vs-max-outdoor-kitchen.html','llms.txt']:
     assert '2300 mm' in copy and '2900 mm' in copy,name
 home=(ROOT/'index.html').read_text()
 assert 'Sample orders use a default of 50% deposit and 50% balance' in home
-products=[json.loads(b) for b in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',home,re.S)]
-for model,width in [('KAISTEEL PRO',2300),('KAISTEEL MAX',2900)]:
-    product=next(x for x in products if x.get('@type')=='Product' and x.get('name')==model)
-    assert product.get('width')=={'@type':'QuantitativeValue','value':width,'unitCode':'MMT'},model
-    assert f'fixed standard width of {width} mm' in product['description'],model
+home_schema=[json.loads(b) for b in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',home,re.S)]
+assert not any(x.get('@type')=='Product' for x in home_schema), 'Quote-only homepage is not a product detail page'
+products={}
+for name,width in [('pro-2300-outdoor-kitchen.html',2300),('max-2900-outdoor-kitchen.html',2900)]:
+    schema=[json.loads(b) for b in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',(ROOT/name).read_text(),re.S)]
+    product=next(x for x in schema if x.get('@type')=='Product')
+    assert product.get('width')=={'@type':'QuantitativeValue','value':width,'unitCode':'MMT'},name
+    assert product.get('depth')=={'@type':'QuantitativeValue','value':880,'unitCode':'MMT'},name
+    assert f'{width} × 880 mm' in product['description'],name
+    assert not any(field in product for field in ['offers','review','aggregateRating']),name
+    products[width]=product
 for expected in ['shipment date shown on the commercial invoice','15 years for material and workmanship defects','6–10 mm, no filler core','5 years for specified factory-applied','1 year for specified KAISTEEL-supplied','no overseas stock or warehouses','worldwide through one global enquiry']:
     assert expected in home,expected
 # A05: both standard models are 880 mm deep; all non-standard depths are CUSTOM.
@@ -65,9 +71,9 @@ for name in ['index.html','pro-vs-max-outdoor-kitchen.html']:
     assert 'CUSTOM 2300 projects' in copy,name
     assert '2900 × 960 × 2400 mm' not in copy,name
     assert 'CUSTOM 2900 for a project at 960 mm depth' in copy,name
-max_product=next(x for x in products if x.get('@type')=='Product' and x.get('name')=='KAISTEEL MAX')
+max_product=products[2900]
 assert max_product['depth']=={'@type':'QuantitativeValue','value':880,'unitCode':'MMT'}
-pro_product=next(x for x in products if x.get('@type')=='Product' and x.get('name')=='KAISTEEL PRO')
+pro_product=products[2300]
 assert pro_product['depth']==max_product['depth']
 assert 'CUSTOM 2300' in (ROOT/'llms.txt').read_text()
 for name in ['index.html','outdoor-kitchen-rfq-checklist.html','llms.txt']:
@@ -172,7 +178,7 @@ assert 'superseded' in pdf_text(old_program).lower()
 urls=[str(a.get_object().get('/A',{}).get('/URI','')) for page in PdfReader(old_program).pages for a in page.get('/Annots',[])]
 assert 'https://kaisteelkitchen.com/assets/'+current_program in urls
 procurement=pdf_text(ROOT/'assets/KAISTEEL-Procurement-Guide-2026-11.pdf')
-assert 'Version 1.4' in procurement and '2027 Dealer Launch Program' in procurement
+assert 'Version 1.5' in procurement and '2027 Dealer Launch Program' in procurement
 assert '1 September through 31 December 2026' not in procurement and 'subsequent-container credit' not in procurement
 assert 'Other sizes available as CUSTOM' in procurement
 assert 'CUSTOM 3500' in procurement

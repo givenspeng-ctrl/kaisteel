@@ -12,7 +12,7 @@ class Forms(HTMLParser):
   if t=='form':self.cur=None
 s=(R/'pro-vs-max-outdoor-kitchen.html').read_text();f=Forms();f.feed(s)
 assert len(f.forms)==2
-assert f.forms[0]['fields']==['name','company','email','country','business_type','request_type','consent']
+assert f.forms[0]['fields']==['name','company','email','country','business_type','postal_code','model','request_type','consent']
 assert all(x['attr']['action']=='https://formspree.io/f/xwlkoeel' for x in f.forms)
 assert '<form' not in (R/'index.html').read_text()
 for a,b in [('KAISTEEL_Horizontal.svg','KAISTEEL_Horizontal_NoTagline.svg'),('KAISTEEL_Horizontal_White.svg','KAISTEEL_Horizontal_White_NoTagline.svg')]:
